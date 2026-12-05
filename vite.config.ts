@@ -50,6 +50,6 @@ const editorPolicy: Plugin = {
 
 export default defineConfig({
   plugins: [embedTemplates(), editorPolicy, react()],
-  base: '/guild-widget-tool/',
+  base: '/',
   build: { sourcemap: false, modulePreload: { polyfill: false } },
 })

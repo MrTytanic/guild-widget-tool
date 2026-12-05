@@ -1,6 +1,6 @@
 # Guild Widget Tool
 
-[Open Guild Widget Tool](https://mrtytanic.github.io/guild-widget-tool/) to customize and export live Discord server widgets. This is an unofficial project and is not affiliated with Discord.
+[Open Guild Widget Tool](https://widgets.tytanic.dev/) to customize and export live Discord server widgets. This is an unofficial project and is not affiliated with Discord.
 
 ## Usage
 
@@ -31,10 +31,10 @@ npm run test:security
 npm run build
 ```
 
-Use `npm run preview` to serve the production build locally. Vite serves the app under `/guild-widget-tool/`.
+Use `npm run preview` to serve the production build at the root of the local HTTP server. Open the URL printed by Vite. Opening `dist/index.html` directly via `file:///` cannot load the application’s root-relative assets and JavaScript modules.
 
 ## Deployment
 
-In the [repository’s Pages settings](https://github.com/MrTytanic/guild-widget-tool/settings/pages), select **GitHub Actions** as the publishing source. The **Deploy GitHub Pages** workflow runs on pushes to `main` and supports manual dispatch from `main`. It installs locked dependencies, runs lint and typecheck, builds the app, runs security tests, and publishes only `dist/`. The production editor uses a meta Content Security Policy. Policies such as `frame-ancestors` require an HTTP response header and cannot be set through that meta tag.
+In the [repository’s Pages settings](https://github.com/MrTytanic/guild-widget-tool/settings/pages), select **GitHub Actions** as the publishing source and set **Custom domain** to `widgets.tytanic.dev`. The **Deploy GitHub Pages** workflow runs on pushes to `main` and supports manual dispatch from `main`. It installs locked dependencies, runs lint and typecheck, builds the app, runs security tests, and publishes only `dist/`. The production editor uses a meta Content Security Policy. Policies such as `frame-ancestors` require an HTTP response header and cannot be set through that meta tag.
 
 [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)
