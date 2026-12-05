@@ -1,0 +1,36 @@
+:host([data-loading='true']) .widget {
+  --skeleton: color-mix(in srgb, var(--text) 17%, var(--background));
+}
+:host([data-loading='true']) :is(.name, .online, .label, .member-name, .activity, .row, .join) {
+  color: transparent;
+}
+:host([data-loading='true']) :is(.name, .online, .label, .member-name, .activity, .row:not(:has(.member)), .join) {
+  background: var(--skeleton);
+  border-radius: 4px;
+}
+:host([data-loading='true']) :is(.name, .online, .label, .member-name, .activity, .row:not(:has(.member))) {
+  width: fit-content;
+  min-width: 4ch;
+}
+:host([data-loading='true']) :is(.name, .member-name) { margin-bottom: 4px; }
+:host([data-loading='true'][data-avatars='true']) .row:has(.member)::before {
+  content: '';
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--skeleton);
+}
+:host([data-loading='true']) .dot { background: var(--skeleton); }
+:host([data-loading='true']) :is(.banner, .logo) { background: var(--skeleton); opacity: .25; }
+:host([data-loading='true']) .scroll,
+:host([data-loading='true']) .footer,
+.revealed .scroll,
+.revealed .footer {
+  animation: widget-content-in var(--motion) both;
+}
+@keyframes widget-content-in { from { opacity: .4; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  :host([data-loading='true']) :is(.scroll, .footer),
+  .revealed :is(.scroll, .footer) { animation: none; }
+}

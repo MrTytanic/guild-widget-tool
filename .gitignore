@@ -22,3 +22,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment values and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+credentials.json
+
+# Temporary files and generated caches
+tmp/
+.tmp/
+*.tmp
+*.bak
+*.tsbuildinfo

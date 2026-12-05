@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# Guild Widget Tool
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Open Guild Widget Tool](https://mrtytanic.github.io/guild-widget-tool/) to customize and export live Discord server widgets. This is an unofficial project and is not affiliated with Discord.
 
-Currently, two official plugins are available:
+## Usage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. In Discord, open **Server Settings → Widget**, enable the widget, and optionally select an invite channel for the join button.
+2. Enter the guild ID or public widget API URL and select **Load server**.
+3. Customize the preview, then copy **Compact** (the default) or **Readable** embed code into a page that allows inline scripts.
 
-## React Compiler
+The editor supports colors, dimensions, typography, visibility toggles, and custom images. When Discord supplies invite metadata, the widget can resolve the server icon and banner. A manual **Invite URL override** can supply a public invite if the server widget has no instant invite. **Logo URL** and **Banner URL** override automatic images.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Privacy and embedding limits
 
-## Expanding the Oxlint configuration
+The static editor has no backend, account system, or analytics. Editor preferences are saved in your browser. The editor and embedded widgets contact Discord directly. Custom HTTPS images also cause browsers to contact the image hosts you choose.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Both export formats run independently of the editor and use a shadow root for style isolation. Multiple embeds can share a page. They fetch on load and refresh every five minutes while visible, waiting longer when rate-limited. If a refresh fails, an embed keeps the last successful data. Discord determines which members and channels are public. The online total comes from Discord's presence count, and invite metadata may be unavailable.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+The host site must allow connections to `https://discord.com` and images from the configured HTTPS origins. On a site with a nonce-based Content Security Policy, put the site's per-response nonce on the snippet's script tag and authorize it in both `script-src` and `style-src`. The widget copies the nonce to its shadow stylesheet. A script hash alone does not authorize the stylesheet.
+
+## Development
+
+Use Node.js 24 and install the locked dependencies.
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm run test:security
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Use `npm run preview` to serve the production build locally. Vite serves the app under `/guild-widget-tool/`.
+
+## Deployment
+
+In the [repository’s Pages settings](https://github.com/MrTytanic/guild-widget-tool/settings/pages), select **GitHub Actions** as the publishing source. The **Deploy GitHub Pages** workflow runs on pushes to `main` and supports manual dispatch from `main`. It installs locked dependencies, runs lint and typecheck, builds the app, runs security tests, and publishes only `dist/`. The production editor uses a meta Content Security Policy. Policies such as `frame-ancestors` require an HTTP response header and cannot be set through that meta tag.
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)
